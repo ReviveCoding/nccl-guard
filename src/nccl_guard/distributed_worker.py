@@ -95,12 +95,13 @@ def main() -> int:
         raise ValueError(f"unknown strategy {strategy}")
     dp_rank = rank // tp_degree
     schedule = SampleSchedule(17, 7, parallel.global_batch)
+    rank_schedule = schedule.for_dp_rank(dp_rank, parallel.dp_degree)
     times: list[float] = []
     gpu_times: list[float] = []
     fault_events: list[dict[str, object]] = []
     loss_value = 0.0
     for step in range(7):
-        sample_ids = schedule.for_dp_rank(dp_rank, parallel.dp_degree)[step]
+        sample_ids = rank_schedule[step]
         optimizer.zero_grad(set_to_none=True)
         start, end = torch.cuda.Event(True), torch.cuda.Event(True)
         torch.cuda.synchronize()
