@@ -131,6 +131,7 @@ def main() -> int:
             if all(row["no_duplicate_or_skip"] and row["finite_loss"] for row in rows)
             else "FAIL",
             "same_world_size_recovery": True,
+            "world_size": world,
             "world_size_changing_recovery": "NOT_VERIFIED",
             "ranks": rows,
         }
