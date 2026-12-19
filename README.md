@@ -119,21 +119,21 @@ global sample-ID remapping. See the [adversarial review](reports/adversarial_rev
 
 ## Quick Start
 
-Python 3.11 or newer is required. Install the PyTorch build appropriate for the target platform
-from the official PyTorch instructions, then install NCCL-Guard:
+Use Python 3.11 or newer. Create and activate the environment first, then install a compatible PyTorch build for the target platform. The [dependency notes](docs/DEPENDENCY_AND_SOURCE_NOTES.md) record the versions used for local qualification.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
+# Install the platform-specific PyTorch build in this environment.
 python -m pip install -e '.[dev]'
 nccl-guard --help
 nccl-guard doctor
 ```
 
-On Windows PowerShell, the repository-local bootstrap is:
+The [Windows bootstrap](scripts/windows/bootstrap_local.ps1) clears `.venv-core` and installs the pinned PyTorch 2.14.0 CUDA 13.2 build under Python 3.11. Keep any other environment outside that directory.
 
 ```powershell
-scripts\windows\bootstrap_local.ps1
+.\scripts\windows\bootstrap_local.ps1
 .\.venv-core\Scripts\nccl-guard.exe doctor
 ```
 
